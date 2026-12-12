@@ -11,42 +11,152 @@ const products = {
 };
 
 const denimOptions = ['Del mismo tono del bolso', 'En contraste'];
-const strapOptions = ['Arena claro', 'Canela', 'Café', 'Estampado animal'];
-const strapColors = { 'Arena claro':'#d8c2a8', 'Canela':'#bd9f7f', 'Café':'#9d7b5e', 'Estampado animal':'#d6c4a5' };
+const strapOptions = ['Arena', 'Beige', 'Negro', 'Verde oliva'];
+const strapColors = {
+  'Arena': '#C8AA86',
+  'Beige': '#E8D9C4',
+  'Negro': '#252321',
+  'Verde oliva': '#66704A'
+};
 
-function BagArt({ size='DIARIA', handle='CLASICA', side=false, denim='Del mismo tono del bolso', compact=false }) {
-  const [w,h] = size === 'PEQUENA' ? [104,88] : size === 'GRANDE' ? [142,124] : [124,106];
-  const x=(200-w)/2, y=compact?85:78, handleColor=handle==='CLASICA'?'#a66f50':(denim==='En contraste'?'#a9bbcf':'#4f6785');
+function BagArt({
+  size = 'DIARIA',
+  handle = 'CLASICA',
+  side = false,
+  denim = 'Del mismo tono del bolso',
+  compact = false
+}) {
+  const [w, h] =
+    size === 'PEQUENA' ? [104, 88] :
+    size === 'GRANDE' ? [142, 124] :
+    [124, 106];
 
-  return <svg className="bag-art" viewBox="0 0 200 230" role="img" aria-label={`Bolso ${size}`}>
-    <defs>
-      <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <path d="M0 0V5" stroke="#fff" strokeOpacity=".18" strokeWidth="1"/>
-      </pattern>
-      <pattern id="animal" width="16" height="16" patternUnits="userSpaceOnUse">
-        <rect width="16" height="16" fill="#d9c7a9"/>
-        <ellipse cx="4" cy="5" rx="3" ry="1.8" fill="#30241f" transform="rotate(25 4 5)"/>
-        <ellipse cx="12" cy="12" rx="3" ry="1.8" fill="#30241f" transform="rotate(-25 12 12)"/>
-      </pattern>
-    </defs>
+  const x = (200 - w) / 2;
+  const y = compact ? 85 : 78;
 
-    <ellipse cx="100" cy="211" rx={w/2+9} ry="6" fill="#49372f" opacity=".15"/>
+  const handleColor =
+    handle === 'CLASICA'
+      ? '#a66f50'
+      : denim === 'En contraste'
+        ? '#a9bbcf'
+        : '#4f6785';
 
-    {side && <path d={`M${x+3} ${y+12} Q${x-22} 42 ${x+w+22} 42 L${x+w-3} ${y+12}`} fill="none" stroke={strapOptions.includes(side)?(side==='Estampado animal'?'url(#animal)':strapColors[side]):'#bd9f7f'} strokeWidth="9" strokeLinecap="round"/>}
+  const strapColor = strapColors[side] || '#C8AA86';
 
-    <path d={`M${x+22} ${y+4} C${x+22} 12 ${x+w-22} 12 ${x+w-22} ${y+4}`} fill="none" stroke="#49372f" strokeWidth={handle==='CLASICA'?9:13} strokeLinecap="round"/>
+  const leftAnchorX = x + 3;
+  const rightAnchorX = x + w - 3;
+  const anchorY = y + 18;
 
-    <path d={`M${x+22} ${y+4} C${x+22} 12 ${x+w-22} 12 ${x+w-22} ${y+4}`} fill="none" stroke={handleColor} strokeWidth={handle==='CLASICA'?7:11} strokeLinecap="round" strokeDasharray={handle==='FRUNCIDA'?'2 2':'none'}/>
+  return (
+    <svg
+      className="bag-art"
+      viewBox="0 0 200 230"
+      role="img"
+      aria-label={`Bolso ${size}${side ? ' con correa ajustable' : ''}`}
+    >
+      <defs>
+        <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V5" stroke="#fff" strokeOpacity=".18" strokeWidth="1"/>
+        </pattern>
+      </defs>
 
-    <rect x={x} y={y} width={w} height={h} rx="4" fill="#4f6785"/>
-    <rect x={x} y={y} width={w} height={h} rx="4" fill="url(#weave)"/>
+      <ellipse cx="100" cy="218" rx={w / 2 + 20} ry="6" fill="#49372f" opacity=".15"/>
 
-    <path d={`M${x+6} ${y+10}H${x+w-6}`} stroke="#d7c2a5" strokeWidth="1.4" strokeDasharray="3 3"/>
-    <path d={`M${x+8} ${y+h-12}H${x+w-8}`} stroke="#d7c2a5" strokeWidth="1" strokeDasharray="3 3" opacity=".7"/>
+      {/* Correa larga desmontable */}
+      {side && (
+        <g>
+          <path
+            d={`M ${leftAnchorX} ${anchorY}
+              C ${x - 25} ${y + 45}, ${x - 30} ${y + h + 48}, 42 211
+              Q 100 229 158 211
+              C ${x + w + 30} ${y + h + 48}, ${x + w + 25} ${y + 45}, ${rightAnchorX} ${anchorY}`}
+            fill="none"
+            stroke="#49372f"
+            strokeWidth="11"
+            strokeLinecap="round"
+            opacity=".12"
+          />
 
-    <rect x={x+w-43} y={y+h-31} width="34" height="12" fill="#f0e9dd"/>
-    <text x={x+w-26} y={y+h-22} textAnchor="middle" fontFamily="Georgia" fontSize="6" letterSpacing="1.2" fill="#49372f">RYCLOT</text>
-  </svg>;
+          <path
+            d={`M ${leftAnchorX} ${anchorY}
+              C ${x - 25} ${y + 45}, ${x - 30} ${y + h + 48}, 42 211
+              Q 100 229 158 211
+              C ${x + w + 30} ${y + h + 48}, ${x + w + 25} ${y + 45}, ${rightAnchorX} ${anchorY}`}
+            fill="none"
+            stroke={strapColor}
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+
+          <path
+            d={`M ${leftAnchorX} ${anchorY}
+              C ${x - 25} ${y + 45}, ${x - 30} ${y + h + 48}, 42 211
+              Q 100 229 158 211
+              C ${x + w + 30} ${y + h + 48}, ${x + w + 25} ${y + 45}, ${rightAnchorX} ${anchorY}`}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="1"
+            strokeDasharray="2 3"
+            opacity=".38"
+          />
+        </g>
+      )}
+
+      {/* Asa principal */}
+      <path
+        d={`M${x + 22} ${y + 4} C${x + 22} 12 ${x + w - 22} 12 ${x + w - 22} ${y + 4}`}
+        fill="none"
+        stroke="#49372f"
+        strokeWidth={handle === 'CLASICA' ? 9 : 13}
+        strokeLinecap="round"
+      />
+
+      <path
+        d={`M${x + 22} ${y + 4} C${x + 22} 12 ${x + w - 22} 12 ${x + w - 22} ${y + 4}`}
+        fill="none"
+        stroke={handleColor}
+        strokeWidth={handle === 'CLASICA' ? 7 : 11}
+        strokeLinecap="round"
+        strokeDasharray={handle === 'FRUNCIDA' ? '2 2' : 'none'}
+      />
+
+      {/* Cuerpo del bolso */}
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="#4f6785"/>
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="url(#weave)"/>
+
+      {/* Costuras */}
+      <path d={`M${x + 6} ${y + 10}H${x + w - 6}`} stroke="#d7c2a5" strokeWidth="1.4" strokeDasharray="3 3"/>
+      <path d={`M${x + 8} ${y + h - 12}H${x + w - 8}`} stroke="#d7c2a5" strokeWidth="1" strokeDasharray="3 3" opacity=".7"/>
+
+      {/* Placa RYCLOT */}
+      <rect x={x + w - 43} y={y + h - 31} width="34" height="12" fill="#f0e9dd"/>
+      <text x={x + w - 26} y={y + h - 22} textAnchor="middle" fontFamily="Georgia" fontSize="6" letterSpacing="1.2" fill="#49372f">
+        RYCLOT
+      </text>
+
+      {/* Herrajes y mosquetones */}
+      {side && (
+        <g fill="none" stroke="#a88b64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx={leftAnchorX} cy={anchorY} r="4"/>
+          <circle cx={rightAnchorX} cy={anchorY} r="4"/>
+
+          <path d={`M${leftAnchorX - 1} ${anchorY + 4} l-4 7 q-2 4 2 6 l4 -2 q3 -2 1 -5 l-2 -3`}/>
+          <path d={`M${leftAnchorX - 2} ${anchorY + 11} l5 4`}/>
+
+          <path d={`M${rightAnchorX + 1} ${anchorY + 4} l4 7 q2 4 -2 6 l-4 -2 q-3 -2 -1 -5 l2 -3`}/>
+          <path d={`M${rightAnchorX + 2} ${anchorY + 11} l-5 4`}/>
+        </g>
+      )}
+
+      {/* Regulador metálico */}
+      {side && (
+        <g fill="none" stroke="#a88b64" strokeWidth="2" strokeLinejoin="round">
+          <rect x="145" y="205" width="10" height="7" rx="1.5"/>
+          <path d="M150 205v7"/>
+        </g>
+      )}
+    </svg>
+  );
 }
 
 function App(){
@@ -55,7 +165,7 @@ function App(){
   const [handle,setHandle]=useState('CLASICA');
   const [denim,setDenim]=useState(denimOptions[0]);
   const [addStraps,setAddStraps]=useState(false);
-  const [strap,setStrap]=useState('Arena claro');
+  const [strap,setStrap]=useState('Arena');
   const [detail,setDetail]=useState(null);
   const [toast,setToast]=useState('');
   const [whatsapp,setWhatsapp]=useState('573206919754');
@@ -90,17 +200,14 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
     <header className="site-header">
       <div className="container nav-wrap">
         <a className="wordmark" href="#inicio">RYCLOT</a>
-
         <nav className={mobileOpen?'nav-links open':'nav-links'}>
           {navItems.map(([label,href])=>
             <a key={href} href={href} onClick={()=>setMobileOpen(false)}>{label}</a>
           )}
         </nav>
-
         <a className="button nav-cta" href="#personaliza">
           INICIAR PEDIDO <ArrowRight size={14}/>
         </a>
-
         <button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Abrir menú">
           {mobileOpen?<X/>:<Menu/>}
         </button>
@@ -108,7 +215,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
     </header>
 
     <main>
-      {/* PORTADA: fotografía real, SVG originales conservados en el resto de la web */}
       <section className="hero" id="inicio">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -116,12 +222,10 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
             <h1>RYCLOT</h1>
             <p className="hero-quote">«Una historia,<br/>una nueva forma<br/>de llevarla».</p>
             <p className="hero-desc">Transformamos prendas con historia en piezas que hablan de ti.</p>
-
             <div className="hero-actions">
               <a className="button" href="#personaliza">TRANSFORMA TU PRENDA <ArrowDownRight size={16}/></a>
               <a className="text-link" href="#coleccion">VER LA COLECCIÓN <ArrowRight size={15}/></a>
             </div>
-
             <div className="hero-index">01 <span/> MODA CONSCIENTE, DISEÑO CON IDENTIDAD</div>
           </div>
 
@@ -130,24 +234,13 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
               <span>PIEZAS CON SEGUNDA VIDA</span>
               <span>DESDE 2026</span>
             </div>
-
             <div className="hero-bag">
-              <img
-                className="hero-cover-photo"
-                src="/images/bolsos/bolso-arena.png"
-                alt="Bolso RYCLOT DIARIA de diseño circular"
-                fetchPriority="high"
-              />
-
-              <div className="hero-stamp">
-                RE<br/>HECHO<br/><i>con</i><br/>PROPÓSITO
-              </div>
+              <img className="hero-cover-photo" src="/images/bolsos/bolso-arena.png" alt="Bolso RYCLOT DIARIA de diseño circular" fetchPriority="high"/>
+              <div className="hero-stamp">RE<br/>HECHO<br/><i>con</i><br/>PROPÓSITO</div>
             </div>
-
             <div className="hero-caption">01 / BOLSO DIARIO <span>DISEÑO CIRCULAR</span></div>
           </div>
         </div>
-
         <a className="scroll-cue" href="#marca">DESCUBRE RYCLOT <span>↓</span></a>
       </section>
 
@@ -157,28 +250,20 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
             <p className="eyebrow">01 — NUESTRA FILOSOFÍA</p>
             <h2>Una prenda.<br/><em>Una historia.</em><br/>Una nueva posibilidad.</h2>
           </div>
-
           <div className="intro-text">
             <p className="large-copy">Creemos que los materiales no pierden su valor cuando cambia su forma.</p>
             <p>RYCLOT nace de la idea de transformar prendas que tienen un significado en objetos que pueden acompañarte de nuevas maneras. A través del diseño y la moda circular, recuperamos textiles seleccionados y los convertimos en bolsos contemporáneos, diseñadas a partir de tu estilo y tu identidad.</p>
-
             <div className="material-tags">
               <span>TELA VAQUERA</span>
               <span>DRIL</span>
               <span>GABARDINA</span>
               <span>LONA</span>
             </div>
-
             <p className="small-note">Cada material se evalúa antes de aceptar la prenda.</p>
           </div>
         </div>
-
         <figure className="brand-stand-photo">
-          <img
-            src="/images/ryclot-stand.png"
-            alt="Stand de RYCLOT con bolsos y productos de diseño circular"
-            loading="lazy"
-          />
+          <img src="/images/ryclot-stand.png" alt="Stand de RYCLOT con bolsos y productos de diseño circular" loading="lazy"/>
           <figcaption>RYCLOT · DISEÑO CIRCULAR EN EXPOSICIÓN</figcaption>
         </figure>
       </section>
@@ -201,7 +286,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                   <BagArt size={name}/>
                   <span className="view-product">VER DETALLES <ArrowUpRightIcon/></span>
                 </button>
-
                 <div className="product-meta">
                   <div>
                     <h3>{name==='PEQUENA'?'PEQUEÑA':name==='DIARIA'?'DIARIA':'GRANDE'}</h3>
@@ -209,14 +293,12 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                   </div>
                   <span>{p.dimensions} <small>CM</small></span>
                 </div>
-
                 <button className="under-link" onClick={()=>setDetail(name)}>
                   DESCUBRIR PIEZA <ArrowRight size={14}/>
                 </button>
               </article>
             )}
           </div>
-
           <p className="small-note collection-note">Dimensiones: ancho × alto × fuelle, sin incluir las asas.</p>
         </div>
       </section>
@@ -237,12 +319,10 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                 <span>VISTA PREVIA</span>
                 <span>RYCLOT / 001</span>
               </div>
-
               <div className="preview-stage">
                 <BagArt size={size} handle={handle} side={addStraps?strap:false} denim={denim}/>
                 <span className="preview-label">{size==='PEQUENA'?'PEQUEÑA':size==='DIARIA'?'DIARIA':'GRANDE'} — EDICIÓN PERSONALIZADA</span>
               </div>
-
               <div className="preview-bottom">
                 <span>CAMBIOS EN TIEMPO REAL</span>
                 <Leaf size={16}/>
@@ -255,7 +335,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                   <span>01</span>
                   <p>TAMAÑO</p>
                 </div>
-
                 <div className="choice-row">
                   {Object.keys(products).map(s=>
                     <button key={s} className={size===s?'choice active':'choice'} onClick={()=>setSize(s)}>
@@ -271,21 +350,18 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                   <span>02</span>
                   <p>TIPO DE ASA PRINCIPAL</p>
                 </div>
-
                 <div className="handle-options">
                   <button className={handle==='CLASICA'?'handle-option selected':'handle-option'} onClick={()=>setHandle('CLASICA')}>
                     <span className="handle-swatch classic"/>
                     <span><b>ASA CLÁSICA</b><small>Asa principal plana y tradicional.</small></span>
                     <span className="radio-dot"/>
                   </button>
-
                   <button className={handle==='FRUNCIDA'?'handle-option selected':'handle-option'} onClick={()=>setHandle('FRUNCIDA')}>
                     <span className="handle-swatch scrunch"/>
                     <span><b>ASA FRUNCIDA EN TELA VAQUERA</b><small>Tela vaquera con elástico interno y acabado fruncido.</small></span>
                     <span className="radio-dot"/>
                   </button>
                 </div>
-
                 {handle==='FRUNCIDA'&&
                   <div className="sub-options">
                     <p className="option-label">MATERIAL DEL ASA</p>
@@ -301,7 +377,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                   <span>03</span>
                   <p>TIRAS LATERALES <small>ACCESORIO OPCIONAL</small></p>
                 </div>
-
                 <div className="toggle-row">
                   <div>
                     <b>Agregar tiras laterales ajustables</b>
@@ -311,58 +386,49 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
                     <span/>
                   </button>
                 </div>
-
                 {addStraps&&
                   <div className="sub-options">
                     <p className="option-label">DISEÑO DE LA TIRA</p>
                     <div className="strap-options">
                       {strapOptions.map(s=>
                         <button key={s} className={strap===s?'strap-choice active':'strap-choice'} onClick={()=>setStrap(s)}>
-                          <span style={{background:s==='Estampado animal'?'radial-gradient(#49372f 1.5px, #d9c7a9 2px, #d9c7a9 4px)':strapColors[s]}}/>
+                          <span style={{background:strapColors[s]}}/>
                           {s}
                         </button>
                       )}
                     </div>
-                    <p className="small-note">Tonos de referencia sujetos a disponibilidad. El estampado animal solo se aplica a la tira.</p>
+                    <p className="small-note">Colores de referencia sujetos a disponibilidad.</p>
                   </div>
                 }
               </div>
 
               <div className="order-summary">
                 <p className="option-label">RESUMEN DE TU DISEÑO</p>
-
                 <div className="summary-line">
                   <span>Tamaño</span>
                   <b>{size==='PEQUENA'?'PEQUEÑA':size==='DIARIA'?'DIARIA':'GRANDE'} · {products[size].dimensions} cm</b>
                 </div>
-
                 <div className="summary-line">
                   <span>Asa principal</span>
                   <b>{handle==='CLASICA'?'Asa clásica':'Asa fruncida en tela vaquera'}</b>
                 </div>
-
                 {handle==='FRUNCIDA'&&
                   <div className="summary-line">
                     <span>Tela vaquera</span>
                     <b>{denim}</b>
                   </div>
                 }
-
                 <div className="summary-line">
                   <span>Tiras laterales</span>
                   <b>{addStraps?`Sí · ${strap}`:'No'}</b>
                 </div>
-
                 {addStraps&&<p className="cost-note">El costo adicional está por confirmar.</p>}
-
                 <p className="validation-note">
                   <Check size={14}/> El pedido depende de la disponibilidad y de la evaluación técnica de tu prenda.
                 </p>
-
                 <a className="button order-button" href={waUrl} target="_blank" rel="noreferrer">
                   <MessageCircle size={17}/> PREPARAR PEDIDO POR WHATSAPP <ArrowRight size={15}/>
                 </a>
-
                 <details className="contact-config">
                   <summary>Configurar el número de WhatsApp del negocio</summary>
                   <label>Indicativo del país y número (ej. 573001234567)</label>
@@ -377,17 +443,14 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
       <section className="process section-pad">
         <div className="container">
           <p className="eyebrow">04 — EL PROCESO</p>
-
           <div className="section-heading">
             <h2>De tu clóset a<br/><em>una nueva historia.</em></h2>
             <p>Un proceso compartido en el que tu prenda es la protagonista.</p>
           </div>
-
           <figure className="process-film">
             <img src="/ryclot-process.gif" alt="Proceso de transformación de una chaqueta de tela vaquera en un bolso RYCLOT: selección, corte, costura y acabado." loading="lazy"/>
             <figcaption>DE UNA PRENDA A UNA NUEVA HISTORIA · PROCESO ILUSTRATIVO</figcaption>
           </figure>
-
           <div className="process-grid">
             {[
               ['01','ELIGE TU PRENDA','Selecciona la prenda que quieres transformar.'],
@@ -424,7 +487,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
               <MessageCircle size={16}/> ESCRÍBENOS POR WHATSAPP <ArrowRight size={15}/>
             </a>
           </div>
-
           <div className="contact-art">
             <span>RYCLOT / TALLER</span>
             <p>Una historia,<br/><em>una nueva forma</em><br/>de llevarla.</p>
@@ -442,14 +504,12 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
             <a className="wordmark footer-logo" href="#inicio">RYCLOT</a>
             <p>Tu prenda, tu historia, tu RYCLOT.</p>
           </div>
-
           <div>
             <h4>EXPLORA</h4>
             <a href="#marca">La marca</a>
             <a href="#coleccion">Colección</a>
             <a href="#personaliza">Personaliza</a>
           </div>
-
           <div>
             <h4>CONTÁCTANOS</h4>
             <a href="#contacto">WhatsApp</a>
@@ -457,7 +517,6 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
             <span>Cali, Colombia</span>
           </div>
         </div>
-
         <div className="footer-bottom">
           <span>© 2026 RYCLOT — DISEÑO CIRCULAR CONTEMPORÁNEO</span>
           <span>HECHO CON PROPÓSITO <Leaf size={13}/></span>
@@ -469,23 +528,19 @@ Quiero enviar fotografías de mi prenda para evaluar su viabilidad y recibir una
       <div className="modal-backdrop" onClick={()=>setDetail(null)}>
         <div className="product-modal" onClick={e=>e.stopPropagation()}>
           <button className="modal-close" onClick={()=>setDetail(null)} aria-label="Cerrar"><X/></button>
-
           <div className="modal-art">
             <BagArt size={detail} handle="FRUNCIDA"/>
           </div>
-
           <div className="modal-copy">
             <p className="eyebrow">RYCLOT / COLECCIÓN DE BOLSOS</p>
             <h2>{detail==='PEQUENA'?'PEQUEÑA':detail==='DIARIA'?'DIARIA':'GRANDE'}</h2>
             <p className="modal-dim">{products[detail].dimensions} CM · ANCHO × ALTO × PROFUNDIDAD</p>
             <p>{products[detail].desc}</p>
-
             <ul>
               {products[detail].features.map(f=><li key={f}>{f}</li>)}
               <li>Asa principal clásica o fruncida en tela vaquera</li>
               <li>Tiras laterales opcionales, con costo adicional por confirmar</li>
             </ul>
-
             <button className="button" onClick={()=>{
               setSize(detail);
               setDetail(null);
