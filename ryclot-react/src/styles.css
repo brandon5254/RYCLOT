@@ -6,24 +6,59 @@
 .process-film{margin:0 0 54px;background:#d7c2a5;padding:12px}.process-film img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}.process-film figcaption{font-size:8px;letter-spacing:.16em;color:var(--coffee);padding:12px 4px 2px;text-align:right}@media(max-width:650px){.process-film{padding:7px;margin-bottom:38px}.process-film figcaption{font-size:7px;line-height:1.5;text-align:left}}
 
 
-/* Fotografías reales RYCLOT: reemplazo visual sin alterar textos ni estructura */
-.bag-art-composition{position:relative;width:83%;height:83%;display:grid;place-items:center;min-width:0;min-height:0}
-.bag-art-composition>.bag-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 14px 12px rgba(73,55,47,.12))}
-.hero-bag .bag-art-composition{width:85%;height:90%}
-.hero-bag .bag-art-composition>.bag-art{width:100%;height:100%}
-.product-visual .bag-art-composition{width:83%;height:83%}
-.product-visual .bag-art-composition>.bag-art{width:100%;height:100%}
-.preview-stage .bag-art-composition{width:85%;height:390px;max-width:390px}
-.preview-stage .bag-art-composition>.bag-art{width:100%;height:100%}
-.modal-art .bag-art-composition{width:90%;height:350px}
-.modal-art .bag-art-composition>.bag-art{width:100%;height:100%}
-.real-strap-thumbnails{position:absolute;right:-12px;bottom:4px;display:flex;gap:3px;max-width:58%;padding:4px;background:rgba(240,233,221,.94);border:1px solid var(--line)}
-.real-strap-thumbnails img{width:25px;height:38px;object-fit:contain}
-.real-strap-gallery{display:flex;gap:8px;align-items:center;margin-top:13px;padding:8px;background:rgba(230,216,194,.35)}
-.real-strap-gallery img{width:calc(25% - 6px);height:72px;object-fit:contain;mix-blend-mode:multiply}
-@media(max-width:650px){
- .hero-bag .bag-art-composition{width:85%;height:85%}
- .preview-stage .bag-art-composition{height:300px}
- .modal-art .bag-art-composition{height:240px}
- .real-strap-gallery img{height:58px}
+/* Fotografía del stand en la sección La marca */
+.brand-stand-photo {
+  width: min(920px, 100%);
+  margin: 72px auto 0;
+  padding: 12px;
+  background: var(--paper);
+}
+.brand-stand-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.brand-stand-photo figcaption {
+  padding: 12px 4px 2px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-align: right;
+}
+@media (max-width: 650px) {
+  .brand-stand-photo {
+    margin-top: 42px;
+    padding: 7px;
+  }
+  .brand-stand-photo figcaption {
+    font-size: 7px;
+    text-align: left;
+  }
+}
+/* Fotografía real exclusiva de la portada */
+.hero-cover-photo {
+  width: 85%;
+  height: 90%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 15px rgba(73,55,47,.12));
+}
+
+/* Mantener el sello por encima de la fotografía */
+.hero-stamp {
+  z-index: 2;
+}
+
+@media (max-width: 650px) {
+  .hero-cover-photo {
+    width: 95%;
+    height: 85%;
+  }
 }
